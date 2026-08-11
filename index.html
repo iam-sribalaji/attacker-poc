@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reclaimed — Subdomain Takeover PoC</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #0d1117;
+    color: #e6edf3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .card {
+    max-width: 640px;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 32px;
+    background: #161b22;
+  }
+  .badge {
+    display: inline-block;
+    background: #3d1f1f;
+    color: #ff7b72;
+    border: 1px solid #6e2c2c;
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    margin-bottom: 16px;
+  }
+  h1 { font-size: 22px; margin: 0 0 12px; }
+  p { line-height: 1.6; color: #8b949e; margin: 0 0 12px; font-size: 15px; }
+  code {
+    background: #0d1117;
+    border: 1px solid #30363d;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #79c0ff;
+  }
+  .footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #30363d;
+    font-size: 12px;
+    color: #6e7681;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">STAGE 3 — CLAIMED VIA DANGLING CNAME</span>
+    <h1>This page is served by an account that does not own this domain.</h1>
+    <p>The hostname <code>demo-takeover.5ribalaji.com</code> still has a live CNAME record pointing at a GitHub Pages target. When the original site was removed, that DNS record was left in place.</p>
+    <p>Because GitHub Pages does not verify domain ownership before binding a custom domain, any GitHub account can claim this hostname simply by registering it in a repository's Pages settings &mdash; no access to Cloudflare, the domain registrar, or the original account is required.</p>
+    <p>This page demonstrates that condition on a domain owned by the author, as a controlled proof-of-concept. No production system, third party, or unauthorized target was involved.</p>
+    <div class="footer">
+      Claimed <span id="ts"></span> &middot; Subdomain takeover PoC &middot; sribalajisenthilkumar.com
+    </div>
+  </div>
+  <script>
+    document.getElementById('ts').textContent =
+      new Date().toISOString().replace('T',' ').slice(0,19) + ' UTC';
+  </script>
+</body>
+</html>
